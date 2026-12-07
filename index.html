@@ -3,469 +3,469 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BLACK LABEL | Lecturer Dashboard</title>
+<title>BLACK LABEL | Lecturer Portal</title>
 
 <style>
 :root {
-    --gold: #d6b66b;
-    --gold-light: #f1d58e;
-    --bg: #080b10;
-    --panel: #151820;
-    --text: #e8e4da;
-    --muted: #a7a093;
-    --border: #34332e;
+    --gold:#d6b66b;
+    --gold-light:#f1d58e;
+    --bg:#080b10;
+    --panel:#151820;
+    --text:#e8e4da;
+    --muted:#a7a093;
+    --border:#34332e;
 }
 
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:Segoe UI,Arial,sans-serif;
+    background:radial-gradient(ellipse at 15% 0%,#20202a,#0b0d12 45%,#07090d);
+    color:var(--text);
+    min-height:100vh;
 }
 
-body {
-    margin: 0;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: radial-gradient(ellipse at 15% 0%, #20202a, #0b0d12 45%, #07090d);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    opacity:.2;
+    background-image:radial-gradient(var(--gold) 1px,transparent 1px);
+    background-size:46px 46px;
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    opacity: .2;
-    background-image: radial-gradient(var(--gold) 1px, transparent 1px);
-    background-size: 46px 46px;
+header{
+    background:linear-gradient(115deg,#080a0e,#171923,#282316);
+    padding:25px 5%;
+    border-bottom:1px solid #8e7540;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
 }
 
-header {
-    background: linear-gradient(115deg, #080a0e, #171923, #282316);
-    padding: 30px 5%;
-    border-bottom: 1px solid #8e7540;
-    box-shadow: 0 12px 35px #0009;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    position: relative;
+header h1{
+    margin:0;
+    font-size:clamp(22px,4vw,32px);
+    letter-spacing:2px;
 }
 
-header::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+header p{color:#bcb5a5;margin-bottom:0}
+
+.badge{
+    background:#d6b66b18;
+    border:1px solid #b99a5b;
+    color:var(--gold-light);
+    padding:10px 15px;
+    border-radius:5px;
+    font-size:11px;
+    letter-spacing:1px;
 }
 
-header h1 {
-    margin: 0;
-    font-size: clamp(23px, 4vw, 34px);
-    letter-spacing: 2px;
+main{
+    max-width:1280px;
+    margin:30px auto;
+    padding:0 20px;
 }
 
-header p {
-    color: #bcb5a5;
-    margin-bottom: 0;
+.hidden{display:none!important}
+
+.panel,.card{
+    background:linear-gradient(145deg,#171a21,#101218);
+    border:1px solid var(--border);
+    border-radius:14px;
+    box-shadow:0 14px 34px #0006;
 }
 
-.badge {
-    background: #d6b66b18;
-    border: 1px solid #b99a5b;
-    color: var(--gold-light);
-    padding: 10px 16px;
-    border-radius: 5px;
-    letter-spacing: 1px;
-    font-size: 11px;
+.panel{padding:23px;margin-bottom:18px}
+
+.panel h2{color:#ead9ad;margin-top:0}
+
+button{
+    border:1px solid #e3c77f;
+    border-radius:9px;
+    padding:11px 15px;
+    font-weight:700;
+    cursor:pointer;
+    background:linear-gradient(135deg,#e2c47b,#a98743);
+    color:#15130e;
+    transition:.2s;
 }
 
-main {
-    max-width: 1280px;
-    margin: 32px auto;
-    padding: 0 20px;
+button:hover{
+    filter:brightness(1.1);
+    transform:translateY(-2px);
 }
 
-.stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 16px;
+.secondary{
+    background:#20232b;
+    color:#e5c77e;
+    border:1px solid #6e5b37;
 }
 
-.card,
-.panel {
-    background: linear-gradient(145deg, #171a21, #101218);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: 0 14px 34px #0006;
-    transition: .25s;
+.danger{
+    background:#321d1e;
+    color:#ffaaaa;
+    border:1px solid #754044;
 }
 
-.card:hover,
-.panel:hover {
-    border-color: #8f7847;
-    box-shadow: 0 18px 40px #0008, 0 0 15px #d6b66b12;
-    transform: translateY(-3px);
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #3c3b36;
+    border-radius:8px;
+    background:#0c0f15;
+    color:#eee9df;
+    font:inherit;
 }
 
-.stat {
-    padding: 23px;
-    position: relative;
-    overflow: hidden;
-    animation: rise .65s both;
+input:focus{
+    outline:none;
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px #c5a45e22;
 }
 
-.stat:nth-child(2) { animation-delay: .1s; }
-.stat:nth-child(3) { animation-delay: .2s; }
-
-.stat::after {
-    content: "";
-    position: absolute;
-    right: -28px;
-    top: -35px;
-    width: 100px;
-    height: 100px;
-    border: 1px solid #d6b66b35;
-    border-radius: 50%;
-    box-shadow: 0 0 0 14px #d6b66b08,
-                0 0 0 28px #d6b66b05;
+label{
+    display:block;
+    font-size:13px;
+    color:#c9bd9f;
+    margin:13px 0 6px;
 }
 
-.stat span {
-    color: #bdb5a4;
-    text-transform: uppercase;
-    font-size: 11px;
-    letter-spacing: 1.5px;
+.full{width:100%;margin-top:15px}
+
+.hint,.muted{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.5;
 }
 
-.stat strong {
-    display: block;
-    color: #e2c47b;
-    font-size: 34px;
-    margin-top: 8px;
+.login-wrap{
+    max-width:430px;
+    margin:65px auto;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: minmax(280px, .85fr) minmax(0, 1.5fr);
-    gap: 18px;
-    margin-top: 20px;
+.login-logo{
+    text-align:center;
+    margin-bottom:25px;
 }
 
-.panel {
-    padding: 24px;
+.login-logo h1{
+    color:var(--gold-light);
+    letter-spacing:5px;
+    font-size:30px;
 }
 
-.panel h2 {
-    color: #ead9ad;
-    font-size: 19px;
-    margin: 0 0 17px;
+.login-logo p{
+    color:var(--muted);
+    letter-spacing:2px;
+    font-size:11px;
 }
 
-label {
-    display: block;
-    font-size: 13px;
-    font-weight: 650;
-    color: #c9bd9f;
-    margin: 12px 0 6px;
+.login-panel{
+    padding:30px;
+    animation:rise .6s both;
 }
 
-input {
-    width: 100%;
-    padding: 11px 12px;
-    border: 1px solid #3c3b36;
-    border-radius: 8px;
-    font: inherit;
-    background: #0c0f15;
-    color: #eee9df;
+.login-panel h2{text-align:center}
+
+.login-links{
+    display:flex;
+    justify-content:space-between;
+    margin-top:18px;
+    gap:10px;
 }
 
-input::placeholder { color: #77766f; }
-
-input:focus {
-    outline: none;
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px #c5a45e22;
+.link{
+    color:var(--gold-light);
+    cursor:pointer;
+    font-size:13px;
+    background:none;
+    border:0;
+    padding:0;
 }
 
-input[type="file"] { padding: 9px; }
-
-.row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+.message{
+    margin-top:15px;
+    padding:12px;
+    border-radius:8px;
+    font-size:13px;
+    display:none;
+    line-height:1.5;
 }
 
-.hint,
-.muted {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.5;
+.message.error{
+    display:block;
+    background:#391d20;
+    color:#ffb8b8;
 }
 
-button {
-    border: 1px solid #e3c77f;
-    border-radius: 9px;
-    padding: 11px 15px;
-    font-weight: 700;
-    cursor: pointer;
-    background: linear-gradient(135deg, #e2c47b, #a98743);
-    color: #15130e;
-    transition: .2s;
+.message.success{
+    display:block;
+    background:#183322;
+    color:#a8edbb;
 }
 
-button:hover {
-    filter: brightness(1.1);
-    transform: translateY(-2px);
-    box-shadow: 0 7px 18px #c5a45e25;
+.welcome{
+    padding:20px 0;
 }
 
-.secondary {
-    background: #20232b;
-    color: #e5c77e;
-    border: 1px solid #6e5b37;
+.welcome h2{
+    color:var(--gold-light);
+    font-size:27px;
+    margin-bottom:7px;
 }
 
-.danger {
-    background: #321d1e;
-    color: #ffaaaa;
-    border: 1px solid #754044;
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
 }
 
-.full {
-    width: 100%;
-    margin-top: 15px;
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:16px;
+    margin-bottom:20px;
 }
 
-.toolbar {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
+.stat{
+    padding:22px;
+    animation:rise .6s both;
+    transition:.25s;
 }
 
-.toolbar input {
-    flex: 1;
-    min-width: 180px;
+.stat:hover{
+    transform:translateY(-4px);
+    border-color:var(--gold);
 }
 
-.tablewrap { overflow-x: auto; }
-
-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0 7px;
-    min-width: 650px;
+.stat span{
+    color:#bdb5a4;
+    text-transform:uppercase;
+    font-size:11px;
+    letter-spacing:1px;
 }
 
-th, td {
-    text-align: left;
-    padding: 12px 10px;
-    font-size: 13px;
+.stat strong{
+    display:block;
+    color:#e2c47b;
+    font-size:33px;
+    margin-top:9px;
 }
 
-th {
-    color: #c6b27f;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+.grid{
+    display:grid;
+    grid-template-columns:minmax(270px,.85fr) minmax(0,1.5fr);
+    gap:18px;
 }
 
-td {
-    background: #151820;
-    border-top: 1px solid #2b2e34;
-    border-bottom: 1px solid #2b2e34;
-    color: #e3dfd6;
+.row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
 }
 
-td:first-child {
-    border-left: 1px solid #2b2e34;
-    border-radius: 8px 0 0 8px;
+.toolbar{
+    display:flex;
+    gap:10px;
+    margin-bottom:12px;
 }
 
-td:last-child {
-    border-right: 1px solid #2b2e34;
-    border-radius: 0 8px 8px 0;
+.toolbar input{flex:1;min-width:100px}
+
+.tablewrap{overflow-x:auto}
+
+table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0 7px;
+    min-width:650px;
 }
 
-.avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    object-fit: cover;
-    vertical-align: middle;
-    margin-right: 9px;
-    border: 1px solid var(--gold);
+th,td{
+    padding:12px 10px;
+    text-align:left;
+    font-size:13px;
 }
 
-.profile {
-    margin-top: 20px;
-    display: none;
+th{
+    color:#c6b27f;
+    font-size:10px;
+    text-transform:uppercase;
 }
 
-.profile-top {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
+td{
+    background:#151820;
+    border-top:1px solid #2b2e34;
+    border-bottom:1px solid #2b2e34;
 }
 
-.profile-photo {
-    width: 76px;
-    height: 76px;
-    border-radius: 18px;
-    object-fit: cover;
-    border: 1px solid var(--gold);
+td:first-child{
+    border-left:1px solid #2b2e34;
+    border-radius:8px 0 0 8px;
 }
 
-.profile-top h2 { margin: 0 0 5px; }
-
-.actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
+td:last-child{
+    border-right:1px solid #2b2e34;
+    border-radius:0 8px 8px 0;
 }
 
-.charts {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 18px;
-    margin-top: 20px;
+.avatar{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    object-fit:cover;
+    vertical-align:middle;
+    margin-right:8px;
+    border:1px solid var(--gold);
 }
 
-.chartbox {
-    background: #0e1117;
-    border: 1px solid #37352e;
-    border-radius: 12px;
-    padding: 16px;
-    min-width: 0;
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+
+.profile{margin-top:20px;display:none}
+
+.profile-top{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
 }
 
-.chartbox h3 {
-    color: #e1c77f;
-    font-size: 15px;
-    margin: 0 0 12px;
+.profile-photo{
+    width:75px;
+    height:75px;
+    border-radius:15px;
+    object-fit:cover;
+    border:1px solid var(--gold);
 }
 
-.bars {
-    height: 190px;
-    display: flex;
-    align-items: end;
-    justify-content: space-around;
-    gap: 15px;
-    padding: 12px 8px 0;
-    border-bottom: 1px solid #464137;
+.charts{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:18px;
+    margin-top:20px;
 }
 
-.barcol {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: end;
-    align-items: center;
-    gap: 7px;
-    flex: 1;
+.chartbox{
+    background:#0e1117;
+    border:1px solid #37352e;
+    border-radius:12px;
+    padding:16px;
 }
 
-.bar {
-    width: min(48px, 75%);
-    height: 0;
-    min-height: 0;
-    border-radius: 8px 8px 0 0;
-    background: linear-gradient(180deg, #f1d58e, #9b7838);
-    box-shadow: 0 0 15px #d6b66b25;
-    transition: height 1.2s cubic-bezier(.2,.8,.2,1);
+.chartbox h3{color:#e1c77f;font-size:15px}
+
+.bars{
+    height:190px;
+    display:flex;
+    align-items:end;
+    justify-content:space-around;
+    gap:15px;
+    border-bottom:1px solid #464137;
 }
 
-.barval,
-.barlabel {
-    font-size: 12px;
-    color: #bdb5a4;
+.barcol{
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:end;
+    align-items:center;
+    gap:7px;
+    flex:1;
 }
 
-.barlabel { margin-top: 8px; }
-
-.donut-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    flex-wrap: wrap;
-    min-height: 180px;
+.bar{
+    width:min(48px,75%);
+    height:0;
+    border-radius:8px 8px 0 0;
+    background:linear-gradient(180deg,#f1d58e,#9b7838);
+    transition:height 1.2s cubic-bezier(.2,.8,.2,1);
 }
 
-.donut {
-    width: 135px;
-    height: 135px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: conic-gradient(var(--gold) 0deg, #303030 0deg);
-    position: relative;
-    transform: rotate(-90deg);
+.barval,.barlabel{
+    font-size:12px;
+    color:#bdb5a4;
 }
 
-.donut::before {
-    content: "";
-    position: absolute;
-    width: 93px;
-    height: 93px;
-    border-radius: 50%;
-    background: #11141b;
+.donut-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+    min-height:180px;
 }
 
-.donut b {
-    z-index: 1;
-    font-size: 21px;
-    transform: rotate(90deg);
+.donut{
+    width:135px;
+    height:135px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:conic-gradient(var(--gold) 0deg,#303030 0deg);
+    position:relative;
+    transform:rotate(-90deg);
 }
 
-.legend {
-    font-size: 12px;
-    color: #bdb5a4;
-    line-height: 2;
+.donut::before{
+    content:"";
+    position:absolute;
+    width:93px;
+    height:93px;
+    border-radius:50%;
+    background:#11141b;
 }
 
-.empty {
-    color: var(--muted);
-    text-align: center;
-    padding: 28px;
+.donut b{
+    z-index:1;
+    font-size:21px;
+    transform:rotate(90deg);
 }
 
-footer {
-    text-align: center;
-    color: #817c70;
-    font-size: 12px;
-    padding: 28px;
-    border-top: 1px solid #282820;
-    margin-top: 35px;
+.legend{
+    font-size:12px;
+    color:#bdb5a4;
+    line-height:2;
 }
 
-@keyframes rise {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
+.empty{
+    text-align:center;
+    padding:25px;
+    color:var(--muted);
 }
 
-@media(max-width: 800px) {
-    .grid, .charts { grid-template-columns: 1fr; }
-    header { padding: 24px 5%; }
-    main { margin: 20px auto; }
+footer{
+    text-align:center;
+    color:#817c70;
+    font-size:12px;
+    padding:25px;
 }
 
-@media(max-width: 480px) {
-    .panel { padding: 16px; }
-    .row { grid-template-columns: 1fr; }
+@keyframes rise{
+    from{opacity:0;transform:translateY(16px)}
+    to{opacity:1;transform:translateY(0)}
 }
 
-@media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
+@media(max-width:800px){
+    .grid,.charts{grid-template-columns:1fr}
+}
+
+@media(max-width:480px){
+    .row{grid-template-columns:1fr}
+    .panel{padding:16px}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
     }
 }
 </style>
@@ -475,384 +475,795 @@ footer {
 
 <header>
     <div>
-        <h1>BLACK LABEL <span style="color:#d8b66a">/</span> STUDENT PORTAL</h1>
-        <p>Academic records, attendance & performance dashboard</p>
+        <h1>BLACK LABEL <span style="color:#d8b66a">/</span></h1>
+        <p>Academic Management System</p>
     </div>
     <span class="badge">LECTURER EDITION</span>
 </header>
 
-<main>
+<!-- LOGIN -->
+<main id="loginScreen">
 
-<section class="stats">
+<div class="login-wrap">
 
-    <div class="card stat">
-        <span>Total students</span>
-        <strong id="total">0</strong>
+    <div class="login-logo">
+        <h1>BLACK LABEL</h1>
+        <p>SECURE LECTURER PORTAL</p>
     </div>
 
-    <div class="card stat">
-        <span>Class average</span>
-        <strong id="average">0%</strong>
-    </div>
+    <div class="panel login-panel">
 
-    <div class="card stat">
-        <span>Average attendance</span>
-        <strong id="attendanceAverage">0%</strong>
-    </div>
+        <h2 id="loginHeading">Lecturer Login</h2>
 
-</section>
+        <form id="loginForm">
 
-<section class="grid">
+            <label>Email address</label>
+            <input id="email" type="email" required
+                   placeholder="Enter your registered email">
 
-<div class="panel">
+            <label>Password</label>
+            <input id="password" type="password" required
+                   placeholder="Enter your password">
 
-    <h2 id="formTitle">Add a student</h2>
+            <button class="full" id="loginButton" type="submit">
+                LOGIN TO DASHBOARD
+            </button>
 
-    <form id="studentForm">
+        </form>
 
-        <label for="photo">Student profile photo (optional)</label>
-        <input id="photo" type="file" accept="image/*">
-
-        <p class="hint">Choose a JPG or PNG image.</p>
-
-        <label for="roll">Roll number</label>
-        <input id="roll" required maxlength="20" placeholder="Enter roll number">
-
-        <label for="name">Student name</label>
-        <input id="name" required maxlength="60" placeholder="Enter full name">
-
-        <div class="row">
-            <div>
-                <label for="m1">Subject 1 marks / 100</label>
-                <input id="m1" type="number" min="0" max="100" required>
-            </div>
-
-            <div>
-                <label for="m2">Subject 2 marks / 100</label>
-                <input id="m2" type="number" min="0" max="100" required>
-            </div>
+        <div class="login-links">
+            <button class="link" id="forgotButton" type="button">
+                Forgot Password?
+            </button>
         </div>
 
-        <label for="m3">Subject 3 marks / 100</label>
-        <input id="m3" type="number" min="0" max="100" required>
+        <div id="loginMessage" class="message"></div>
 
-        <div class="row">
-            <div>
-                <label for="working">Total working days</label>
-                <input id="working" type="number" min="1" required>
-            </div>
-
-            <div>
-                <label for="present">Days attended</label>
-                <input id="present" type="number" min="0" required>
-            </div>
-        </div>
-
-        <button class="full" type="submit" id="submitBtn">Add student</button>
-
-        <button class="secondary full" type="button" id="cancelEdit" style="display:none">
-            Cancel edit
-        </button>
-
-    </form>
-
+    </div>
 </div>
+</main>
 
-<div class="panel">
+<!-- DASHBOARD -->
+<main id="dashboard" class="hidden">
 
-    <h2>Student records</h2>
-
-    <div class="toolbar">
-        <input id="search" placeholder="Search by name or roll number">
-        <button class="secondary" id="clearSearch" type="button">Clear</button>
-    </div>
-
-    <div class="tablewrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>Student</th>
-                    <th>Total</th>
-                    <th>Percentage</th>
-                    <th>Grade</th>
-                    <th>Attendance</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody id="studentList"></tbody>
-        </table>
-    </div>
-
-    <div id="empty" class="empty">
-        No students added yet. Add your first student.
-    </div>
-
-</div>
-
-</section>
-
-<section class="panel profile" id="profile">
-
-    <div class="profile-top">
-
-        <img id="profilePhoto" class="profile-photo" alt="Student profile">
-
-        <div>
-            <h2 id="profileName"></h2>
-            <div class="muted" id="profileRoll"></div>
-            <div class="muted" id="profileSummary"></div>
-        </div>
-
-        <div class="actions" style="margin-left:auto">
-            <button class="secondary" id="closeProfile">Close profile</button>
-        </div>
-
-    </div>
-
-    <div class="charts">
-
-        <div class="chartbox">
-            <h3>Subject marks — Animated Performance</h3>
-            <div class="bars" id="marksBars"></div>
-
-            <div style="display:flex;justify-content:space-around">
-                <span class="barlabel">Subject 1</span>
-                <span class="barlabel">Subject 2</span>
-                <span class="barlabel">Subject 3</span>
+    <section class="welcome">
+        <div class="topbar">
+            <div>
+                <h2 id="welcomeName">WELCOME BACK!</h2>
+                <p class="muted">Your academic dashboard is ready.</p>
+                <p class="muted" id="lecturerEmail"></p>
             </div>
+
+            <button class="secondary" id="logoutButton">
+                LOG OUT
+            </button>
+        </div>
+    </section>
+
+    <section class="stats">
+
+        <div class="card stat">
+            <span>Total students</span>
+            <strong id="total">0</strong>
         </div>
 
-        <div class="chartbox">
-            <h3>Attendance — Live Animation</h3>
+        <div class="card stat">
+            <span>Class average</span>
+            <strong id="average">0%</strong>
+        </div>
 
-            <div class="donut-wrap">
+        <div class="card stat">
+            <span>Average attendance</span>
+            <strong id="attendanceAverage">0%</strong>
+        </div>
 
-                <div class="donut" id="attendanceDonut">
-                    <b id="attendanceText">0%</b>
+    </section>
+
+    <section class="grid">
+
+        <div class="panel">
+
+            <h2 id="formTitle">Add a student</h2>
+
+            <form id="studentForm">
+
+                <label>Student photo</label>
+                <input id="photo" type="file" accept="image/*">
+
+                <label>Roll number</label>
+                <input id="roll" required maxlength="20">
+
+                <label>Student name</label>
+                <input id="name" required maxlength="60">
+
+                <div class="row">
+                    <div>
+                        <label>Subject 1 / 100</label>
+                        <input id="m1" type="number" min="0" max="100" required>
+                    </div>
+                    <div>
+                        <label>Subject 2 / 100</label>
+                        <input id="m2" type="number" min="0" max="100" required>
+                    </div>
                 </div>
 
-                <div class="legend" id="attendanceLegend"></div>
+                <label>Subject 3 / 100</label>
+                <input id="m3" type="number" min="0" max="100" required>
 
-            </div>
+                <div class="row">
+                    <div>
+                        <label>Working days</label>
+                        <input id="working" type="number" min="1" required>
+                    </div>
+                    <div>
+                        <label>Days attended</label>
+                        <input id="present" type="number" min="0" required>
+                    </div>
+                </div>
+
+                <button class="full" type="submit" id="submitBtn">
+                    ADD STUDENT
+                </button>
+
+                <button class="secondary full hidden" type="button"
+                        id="cancelEdit">
+                    CANCEL EDIT
+                </button>
+
+            </form>
+
+            <hr style="border-color:#34332e;margin:25px 0">
+
+            <h2>Existing records</h2>
+            <p class="hint">
+                Import students saved in this browser into your lecturer
+                cloud database. Existing cloud records will not be overwritten.
+            </p>
+
+            <button class="secondary full" id="importButton">
+                IMPORT EXISTING STUDENTS
+            </button>
+
+            <div id="importMessage" class="message"></div>
+
         </div>
 
-    </div>
+        <div class="panel">
 
-</section>
+            <h2>Student records</h2>
+
+            <div class="toolbar">
+                <input id="search" placeholder="Search name or roll number">
+                <button class="secondary" id="clearSearch">Clear</button>
+            </div>
+
+            <div class="tablewrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Total</th>
+                            <th>Percentage</th>
+                            <th>Grade</th>
+                            <th>Attendance</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentList"></tbody>
+                </table>
+            </div>
+
+            <div id="empty" class="empty">
+                No students added yet.
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="panel profile" id="profile">
+
+        <div class="profile-top">
+
+            <img id="profilePhoto" class="profile-photo" alt="Student">
+
+            <div>
+                <h2 id="profileName"></h2>
+                <div class="muted" id="profileRoll"></div>
+                <div class="muted" id="profileSummary"></div>
+            </div>
+
+            <button class="secondary" id="closeProfile"
+                    style="margin-left:auto">
+                CLOSE
+            </button>
+
+        </div>
+
+        <div class="charts">
+
+            <div class="chartbox">
+                <h3>Subject Performance</h3>
+                <div class="bars" id="marksBars"></div>
+                <div style="display:flex;justify-content:space-around">
+                    <span class="barlabel">Subject 1</span>
+                    <span class="barlabel">Subject 2</span>
+                    <span class="barlabel">Subject 3</span>
+                </div>
+            </div>
+
+            <div class="chartbox">
+                <h3>Attendance Analytics</h3>
+
+                <div class="donut-wrap">
+
+                    <div class="donut" id="attendanceDonut">
+                        <b id="attendanceText">0%</b>
+                    </div>
+
+                    <div class="legend" id="attendanceLegend"></div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
 
 </main>
 
 <footer>
-    BLACK LABEL · Lecturer Edition · PPS Mini Project · Developed by K Sai Pranavan
+    BLACK LABEL · Lecturer Edition · Developed by K Sai Pranavan
 </footer>
 
-<script>
+<script type="module">
 
-const KEY = "students";
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
-let students = JSON.parse(localStorage.getItem(KEY) || "[]");
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail,
+    onAuthStateChanged,
+    signOut
+}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
+import {
+    getFirestore,
+    doc,
+    getDoc,
+    collection,
+    getDocs,
+    setDoc,
+    deleteDoc
+}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+
+/* FIREBASE CONFIGURATION */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDqmd-UUy3tMCilKz8T5681gjvpNQr0nB4",
+    authDomain: "black-label-e30b4.firebaseapp.com",
+    projectId: "black-label-e30b4",
+    storageBucket: "black-label-e30b4.firebasestorage.app",
+    messagingSenderId: "407599768156",
+    appId: "1:407599768156:web:446dad86be8085eb873c99",
+    measurementId: "G-HMX6678RPH"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+
+/* APP STATE */
+
+let currentUser = null;
+let lecturer = null;
+let students = [];
 let editingRoll = null;
 let pendingPhoto = null;
 let animationFrame = null;
 
 const $ = id => document.getElementById(id);
 
-function save() {
-    try {
-        localStorage.setItem(KEY, JSON.stringify(students));
-        return true;
-    } catch(e) {
-        alert("Browser storage is full. Try a smaller profile photo.");
-        return false;
+const studentCollection = () =>
+    collection(db,"lecturers",currentUser.uid,"students");
+
+const studentDocument = roll =>
+    doc(db,"lecturers",currentUser.uid,"students",encodeURIComponent(roll));
+
+
+/* MESSAGES */
+
+function message(id,text,type){
+    const el = $(id);
+    el.textContent = text;
+    el.className = "message " + type;
+}
+
+function clearMessage(id){
+    const el = $(id);
+    el.textContent = "";
+    el.className = "message";
+}
+
+
+/* LOGIN */
+
+$("loginForm").addEventListener("submit",async e=>{
+
+    e.preventDefault();
+
+    const email = $("email").value.trim();
+    const password = $("password").value;
+
+    $("loginButton").disabled = true;
+    $("loginButton").textContent = "SIGNING IN...";
+
+    clearMessage("loginMessage");
+
+    try{
+
+        await signInWithEmailAndPassword(auth,email,password);
+
+    }catch(error){
+
+        console.error(error);
+
+        message(
+            "loginMessage",
+            friendlyError(error),
+            "error"
+        );
+
+    }finally{
+
+        $("loginButton").disabled = false;
+        $("loginButton").textContent = "LOGIN TO DASHBOARD";
+
     }
+
+});
+
+
+/* FORGOT PASSWORD */
+
+$("forgotButton").onclick = async()=>{
+
+    const email = $("email").value.trim();
+
+    if(!email){
+        message(
+            "loginMessage",
+            "Enter your registered email address first.",
+            "error"
+        );
+        return;
+    }
+
+    try{
+
+        await sendPasswordResetEmail(auth,email);
+
+        message(
+            "loginMessage",
+            "If this email belongs to an account, a password reset link will be sent. Check your inbox and spam folder.",
+            "success"
+        );
+
+    }catch(error){
+
+        message(
+            "loginMessage",
+            friendlyError(error),
+            "error"
+        );
+
+    }
+
+};
+
+
+function friendlyError(error){
+
+    const code = error.code || "";
+
+    if(code.includes("invalid-credential") ||
+       code.includes("wrong-password") ||
+       code.includes("user-not-found")){
+        return "Email or password is incorrect.";
+    }
+
+    if(code.includes("too-many-requests")){
+        return "Too many attempts. Please try again later.";
+    }
+
+    if(code.includes("network-request-failed")){
+        return "Network error. Check your internet connection.";
+    }
+
+    if(code.includes("permission-denied")){
+        return "Database access denied. Check your Firestore security rules and lecturer profile.";
+    }
+
+    return error.message || "Something went wrong.";
 }
 
-function grade(p) {
-    return p >= 90 ? "A" :
-           p >= 80 ? "B" :
-           p >= 70 ? "C" :
-           p >= 60 ? "D" : "F";
+
+/* AUTHENTICATION STATE */
+
+onAuthStateChanged(auth,async user=>{
+
+    if(!user){
+
+        currentUser = null;
+        lecturer = null;
+        students = [];
+
+        $("loginScreen").classList.remove("hidden");
+        $("dashboard").classList.add("hidden");
+
+        $("profile").style.display = "none";
+
+        return;
+    }
+
+    currentUser = user;
+
+    try{
+
+        const profileRef = doc(db,"lecturers",user.uid);
+        const profileSnap = await getDoc(profileRef);
+
+        if(!profileSnap.exists()){
+            await signOut(auth);
+
+            message(
+                "loginMessage",
+                "Your lecturer profile has not been activated. Contact the administrator.",
+                "error"
+            );
+
+            return;
+        }
+
+        lecturer = profileSnap.data();
+
+        if(lecturer.active !== true){
+            await signOut(auth);
+
+            message(
+                "loginMessage",
+                "Your lecturer account is inactive. Contact the administrator.",
+                "error"
+            );
+
+            return;
+        }
+
+        $("loginScreen").classList.add("hidden");
+        $("dashboard").classList.remove("hidden");
+
+        $("welcomeName").textContent =
+            "WELCOME BACK, " + lecturer.name.toUpperCase() + "!";
+
+        $("lecturerEmail").textContent = user.email;
+
+        await loadStudents();
+
+    }catch(error){
+
+        console.error(error);
+
+        await signOut(auth);
+
+        message(
+            "loginMessage",
+            "Unable to load lecturer profile: " + friendlyError(error),
+            "error"
+        );
+
+    }
+
+});
+
+
+/* LOGOUT */
+
+$("logoutButton").onclick = async()=>{
+
+    if(!confirm("Are you sure you want to log out?")) return;
+
+    await signOut(auth);
+
+};
+
+
+/* STUDENT HELPERS */
+
+function grade(p){
+
+    return p>=90?"A":
+           p>=80?"B":
+           p>=70?"C":
+           p>=60?"D":"F";
+
 }
 
-function photoFor(s) {
+function photoFor(s){
+
     return s.photo ||
-    "data:image/svg+xml;charset=UTF-8," +
+    "data:image/svg+xml;charset=UTF-8,"+
     encodeURIComponent(`
     <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
         <rect width="100" height="100" rx="50" fill="#24242a"/>
         <circle cx="50" cy="38" r="19" fill="#d6b66b"/>
-        <path d="M15 96c3-24 17-35 35-35s32 11 35 35" fill="#d6b66b"/>
+        <path d="M15 96c3-24 17-35 35-35s32 11 35 35"
+        fill="#d6b66b"/>
     </svg>`);
+
 }
 
-function readPhoto(file) {
-    return new Promise((resolve, reject) => {
+function escapeHTML(v){
 
-        if (!file) {
+    return String(v).replace(/[&<>"']/g,c=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[c]));
+
+}
+
+function normalizeStudent(s){
+
+    const marks = Array.isArray(s.marks)
+        ? s.marks.map(Number)
+        : [0,0,0];
+
+    const total = marks.reduce((a,b)=>a+b,0);
+    const percentage = total/3;
+
+    const working = Number(s.working)||0;
+    const present = Number(s.present)||0;
+
+    return {
+        roll:String(s.roll),
+        name:String(s.name),
+        marks,
+        total,
+        percentage:Number(percentage.toFixed(2)),
+        grade:grade(percentage),
+        working,
+        present,
+        attendance:working
+            ? Number((present/working*100).toFixed(2))
+            : 0,
+        photo:s.photo||null
+    };
+
+}
+
+
+/* CLOUD DATABASE */
+
+async function loadStudents(){
+
+    const snapshot = await getDocs(studentCollection());
+
+    students = snapshot.docs.map(d=>normalizeStudent(d.data()));
+
+    render();
+
+}
+
+
+async function saveStudent(student){
+
+    await setDoc(
+        studentDocument(student.roll),
+        student
+    );
+
+    const index = students.findIndex(
+        s=>s.roll===student.roll
+    );
+
+    if(index>=0){
+        students[index]=student;
+    }else{
+        students.push(student);
+    }
+
+    render();
+
+}
+
+
+/* PHOTO RESIZING */
+
+function readPhoto(file){
+
+    return new Promise((resolve,reject)=>{
+
+        if(!file){
             resolve(null);
             return;
         }
 
-        if (!file.type.startsWith("image/")) {
-            reject(Error("Please choose an image file."));
+        if(!file.type.startsWith("image/")){
+            reject(Error("Please select an image."));
             return;
         }
 
         const reader = new FileReader();
 
-        reader.onload = () => {
-            const img = new Image();
+        reader.onload=()=>{
 
-            img.onload = () => {
-                const canvas = document.createElement("canvas");
+            const img=new Image();
 
-                const scale = Math.min(
+            img.onload=()=>{
+
+                const canvas=document.createElement("canvas");
+
+                const scale=Math.min(
                     1,
-                    320 / Math.max(img.width, img.height)
+                    260/Math.max(img.width,img.height)
                 );
 
-                canvas.width = Math.round(img.width * scale);
-                canvas.height = Math.round(img.height * scale);
+                canvas.width=Math.round(img.width*scale);
+                canvas.height=Math.round(img.height*scale);
 
                 canvas.getContext("2d").drawImage(
-                    img, 0, 0, canvas.width, canvas.height
+                    img,0,0,canvas.width,canvas.height
                 );
 
-                resolve(canvas.toDataURL("image/jpeg", .72));
+                resolve(canvas.toDataURL("image/jpeg",.55));
+
             };
 
-            img.onerror = () => reject(Error("Could not read this image."));
-            img.src = reader.result;
+            img.onerror=()=>reject(Error("Image could not be opened."));
+            img.src=reader.result;
+
         };
 
-        reader.onerror = () => reject(Error("Could not read this file."));
+        reader.onerror=()=>reject(Error("Image could not be read."));
         reader.readAsDataURL(file);
+
     });
+
 }
 
-$("studentForm").addEventListener("submit", async e => {
+
+/* ADD / EDIT STUDENT */
+
+$("studentForm").addEventListener("submit",async e=>{
 
     e.preventDefault();
 
-    const roll = $("roll").value.trim();
-    const name = $("name").value.trim();
+    const roll=$("roll").value.trim();
+    const name=$("name").value.trim();
 
-    const marks = [
-        $("m1").value,
-        $("m2").value,
-        $("m3").value
-    ].map(Number);
+    const marks=[
+        Number($("m1").value),
+        Number($("m2").value),
+        Number($("m3").value)
+    ];
 
-    const working = Number($("working").value);
-    const present = Number($("present").value);
+    const working=Number($("working").value);
+    const present=Number($("present").value);
 
-    if (
-        !roll || !name ||
-        marks.some(v => !Number.isInteger(v) || v < 0 || v > 100)
-    ) {
-        alert("Enter a name, roll number and valid marks from 0 to 100.");
+    if(!roll||!name||
+       marks.some(v=>!Number.isInteger(v)||v<0||v>100)){
+
+        alert("Enter valid student details and marks.");
         return;
+
     }
 
-    if (
-        !Number.isInteger(working) || working < 1 ||
-        !Number.isInteger(present) || present < 0 ||
-        present > working
-    ) {
-        alert("Attendance must be valid.");
+    if(!Number.isInteger(working)||working<1||
+       !Number.isInteger(present)||present<0||
+       present>working){
+
+        alert("Enter valid attendance details.");
         return;
+
     }
 
-    if (students.some(s =>
-        s.roll.toLowerCase() === roll.toLowerCase() &&
-        s.roll !== editingRoll
-    )) {
-        alert("That roll number already exists.");
+    if(students.some(s=>
+        s.roll.toLowerCase()===roll.toLowerCase() &&
+        s.roll!==editingRoll
+    )){
+
+        alert("This roll number already exists.");
         return;
+
     }
 
-    let photo = pendingPhoto;
+    $("submitBtn").disabled=true;
 
-    try {
-        if ($("photo").files[0]) {
-            photo = await readPhoto($("photo").files[0]);
+    try{
+
+        let photo=pendingPhoto;
+
+        if($("photo").files[0]){
+            photo=await readPhoto($("photo").files[0]);
         }
-    } catch(err) {
-        alert(err.message);
-        return;
+
+        const old=students.find(s=>s.roll===editingRoll);
+
+        const total=marks.reduce((a,b)=>a+b,0);
+        const percentage=total/3;
+
+        const student={
+            roll,
+            name,
+            marks,
+            total,
+            percentage:Number(percentage.toFixed(2)),
+            grade:grade(percentage),
+            working,
+            present,
+            attendance:Number((present/working*100).toFixed(2)),
+            photo:photo!==null?photo:(old?.photo||null)
+        };
+
+        await saveStudent(student);
+
+        resetForm();
+
+        openProfile(roll);
+
+        alert("Student saved successfully!");
+
+    }catch(error){
+
+        alert("Unable to save student: "+friendlyError(error));
+
+    }finally{
+
+        $("submitBtn").disabled=false;
+
     }
 
-    const total = marks.reduce((a,b) => a+b, 0);
-    const percentage = total / 3;
-
-    const old = students.find(s => s.roll === editingRoll);
-    const wasEditing = Boolean(editingRoll);
-
-    const student = {
-        roll,
-        name,
-        marks,
-        total,
-        percentage: Number(percentage.toFixed(2)),
-        grade: grade(percentage),
-        working,
-        present,
-        attendance: Number((present / working * 100).toFixed(2)),
-        photo: photo !== null ? photo : (old?.photo || null)
-    };
-
-    if (wasEditing) {
-        students = students.map(s =>
-            s.roll === editingRoll ? student : s
-        );
-    } else {
-        students.push(student);
-    }
-
-    if (!save()) return;
-
-    resetForm();
-    render();
-    openProfile(roll);
-
-    alert(wasEditing ?
-        "Student updated successfully!" :
-        "Student added successfully!"
-    );
 });
 
-function resetForm() {
-    editingRoll = null;
-    pendingPhoto = null;
+
+function resetForm(){
+
+    editingRoll=null;
+    pendingPhoto=null;
 
     $("studentForm").reset();
-    $("formTitle").textContent = "Add a student";
-    $("submitBtn").textContent = "Add student";
-    $("cancelEdit").style.display = "none";
+    $("formTitle").textContent="Add a student";
+    $("submitBtn").textContent="ADD STUDENT";
+    $("cancelEdit").classList.add("hidden");
+
 }
 
-$("cancelEdit").onclick = resetForm;
+$("cancelEdit").onclick=resetForm;
 
-$("search").addEventListener("input", render);
 
-$("clearSearch").onclick = () => {
-    $("search").value = "";
-    render();
-};
+/* DASHBOARD RENDERING */
 
-function render() {
+function render(){
 
-    const q = $("search").value.toLowerCase();
+    const q=$("search").value.toLowerCase();
 
-    const filtered = students.filter(s =>
-        s.name.toLowerCase().includes(q) ||
+    const filtered=students.filter(s=>
+        s.name.toLowerCase().includes(q)||
         s.roll.toLowerCase().includes(q)
     );
 
-    $("studentList").innerHTML = filtered.map(s => `
+    $("studentList").innerHTML=filtered.map(s=>`
 
         <tr>
+
             <td>
                 <img class="avatar" src="${photoFor(s)}" alt="">
                 <strong>${escapeHTML(s.name)}</strong>
@@ -867,171 +1278,163 @@ function render() {
 
             <td>
                 <div class="actions">
-                    <button class="secondary"
-                    onclick="openProfile('${encodeURIComponent(s.roll)}')">View</button>
 
                     <button class="secondary"
-                    onclick="editStudent('${encodeURIComponent(s.roll)}')">Edit</button>
+                    data-action="view"
+                    data-roll="${encodeURIComponent(s.roll)}">
+                    View
+                    </button>
+
+                    <button class="secondary"
+                    data-action="edit"
+                    data-roll="${encodeURIComponent(s.roll)}">
+                    Edit
+                    </button>
 
                     <button class="danger"
-                    onclick="deleteStudent('${encodeURIComponent(s.roll)}')">Delete</button>
+                    data-action="delete"
+                    data-roll="${encodeURIComponent(s.roll)}">
+                    Delete
+                    </button>
+
                 </div>
             </td>
+
         </tr>
 
     `).join("");
 
-    $("empty").style.display = filtered.length ? "none" : "block";
+    $("empty").style.display=filtered.length?"none":"block";
 
-    $("total").textContent = students.length;
+    $("total").textContent=students.length;
 
-    const avg = students.length
-        ? students.reduce((a,s) => a+s.percentage, 0) / students.length
-        : 0;
+    const avg=students.length
+        ?students.reduce((a,s)=>a+s.percentage,0)/students.length
+        :0;
 
-    const att = students.length
-        ? students.reduce((a,s) => a+s.attendance, 0) / students.length
-        : 0;
+    const att=students.length
+        ?students.reduce((a,s)=>a+s.attendance,0)/students.length
+        :0;
 
-    $("average").textContent = avg.toFixed(1) + "%";
-    $("attendanceAverage").textContent = att.toFixed(1) + "%";
+    $("average").textContent=avg.toFixed(1)+"%";
+    $("attendanceAverage").textContent=att.toFixed(1)+"%";
+
 }
 
-function escapeHTML(v) {
-    return String(v).replace(/[&<>"']/g, c => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    }[c]));
-}
 
-/* GRAPH ANIMATION ENGINE */
+$("studentList").addEventListener("click",async e=>{
 
-function animateNumber(element, target, suffix = "%") {
+    const button=e.target.closest("button[data-action]");
 
-    const duration = 1200;
-    const start = performance.now();
+    if(!button)return;
 
-    function step(now) {
+    const roll=decodeURIComponent(button.dataset.roll);
 
-        const progress = Math.min((now - start) / duration, 1);
-
-        const eased = 1 - Math.pow(1 - progress, 3);
-
-        const value = target * eased;
-
-        element.textContent = value.toFixed(1) + suffix;
-
-        if (progress < 1) {
-            requestAnimationFrame(step);
-        }
+    if(button.dataset.action==="view"){
+        openProfile(roll);
     }
 
-    requestAnimationFrame(step);
-}
-
-function animateGraphs(s) {
-
-    if (animationFrame) {
-        cancelAnimationFrame(animationFrame);
+    if(button.dataset.action==="edit"){
+        editStudent(roll);
     }
 
-    const reducedMotion =
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(button.dataset.action==="delete"){
+        await deleteStudent(roll);
+    }
 
-    const bars = [...$("marksBars").querySelectorAll(".bar")];
+});
 
-    bars.forEach((bar, i) => {
-        bar.style.transition = "none";
-        bar.style.height = "0%";
+
+$("search").addEventListener("input",render);
+
+$("clearSearch").onclick=()=>{
+    $("search").value="";
+    render();
+};
+
+
+/* EDIT STUDENT */
+
+function editStudent(roll){
+
+    const s=students.find(x=>x.roll===roll);
+
+    if(!s)return;
+
+    editingRoll=s.roll;
+    pendingPhoto=s.photo;
+
+    $("roll").value=s.roll;
+    $("name").value=s.name;
+
+    ["m1","m2","m3"].forEach((id,i)=>{
+        $(id).value=s.marks[i];
     });
 
-    const donut = $("attendanceDonut");
-    const text = $("attendanceText");
+    $("working").value=s.working;
+    $("present").value=s.present;
 
-    donut.style.background =
-        "conic-gradient(var(--gold) 0deg, #303030 0deg)";
+    $("formTitle").textContent="Edit student";
+    $("submitBtn").textContent="SAVE CHANGES";
+    $("cancelEdit").classList.remove("hidden");
 
-    text.textContent = "0%";
+    window.scrollTo({top:0,behavior:"smooth"});
 
-    if (reducedMotion) {
-        bars.forEach((bar, i) => {
-            bar.style.height = s.marks[i] + "%";
-        });
-
-        donut.style.background =
-            `conic-gradient(var(--gold) ${s.attendance * 3.6}deg, #303030 0deg)`;
-
-        text.textContent = s.attendance.toFixed(1) + "%";
-        return;
-    }
-
-    requestAnimationFrame(() => {
-
-        bars.forEach((bar, i) => {
-
-            bar.style.transition =
-                `height 1.2s cubic-bezier(.2,.8,.2,1) ${i * 180}ms`;
-
-            bar.style.height = s.marks[i] + "%";
-        });
-
-    });
-
-    const duration = 1500;
-    const start = performance.now();
-
-    function animate(now) {
-
-        const progress = Math.min((now - start) / duration, 1);
-
-        const eased = 1 - Math.pow(1 - progress, 3);
-
-        const angle = s.attendance * 3.6 * eased;
-
-        donut.style.background =
-            `conic-gradient(var(--gold) ${angle}deg, #303030 ${angle}deg)`;
-
-        text.textContent =
-            (s.attendance * eased).toFixed(1) + "%";
-
-        if (progress < 1) {
-            animationFrame = requestAnimationFrame(animate);
-        }
-    }
-
-    animationFrame = requestAnimationFrame(animate);
 }
 
-window.openProfile = key => {
 
-    const roll = decodeURIComponent(key);
+/* DELETE STUDENT */
 
-    const s = students.find(x => x.roll === roll);
+async function deleteStudent(roll){
 
-    if (!s) return;
+    if(!confirm("Delete this student record?"))return;
 
-    $("profile").style.display = "block";
+    try{
 
-    $("profilePhoto").src = photoFor(s);
-    $("profileName").textContent = s.name;
-    $("profileRoll").textContent = "Roll number: " + s.roll;
+        await deleteDoc(studentDocument(roll));
 
-    $("profileSummary").textContent =
+        students=students.filter(s=>s.roll!==roll);
+
+        $("profile").style.display="none";
+
+        render();
+
+    }catch(error){
+
+        alert("Delete failed: "+friendlyError(error));
+
+    }
+
+}
+
+
+/* PROFILE AND GRAPHS */
+
+function openProfile(roll){
+
+    const s=students.find(x=>x.roll===roll);
+
+    if(!s)return;
+
+    $("profile").style.display="block";
+
+    $("profilePhoto").src=photoFor(s);
+    $("profileName").textContent=s.name;
+    $("profileRoll").textContent="Roll number: "+s.roll;
+
+    $("profileSummary").textContent=
         `Total ${s.total}/300 · ${s.percentage.toFixed(2)}% · Grade ${s.grade}`;
 
-    $("marksBars").innerHTML = s.marks.map((m, i) => `
+    $("marksBars").innerHTML=s.marks.map(m=>`
 
         <div class="barcol">
             <span class="barval">${m}/100</span>
-            <div class="bar" data-mark="${m}"></div>
+            <div class="bar"></div>
         </div>
 
     `).join("");
 
-    $("attendanceLegend").innerHTML = `
+    $("attendanceLegend").innerHTML=`
         Present: <b>${s.present}</b> days<br>
         Absent: <b>${s.working-s.present}</b> days<br>
         Working: <b>${s.working}</b> days
@@ -1040,76 +1443,182 @@ window.openProfile = key => {
     animateGraphs(s);
 
     $("profile").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+        behavior:"smooth",
+        block:"start"
     });
-};
 
-$("closeProfile").onclick = () => {
-    $("profile").style.display = "none";
+}
 
-    if (animationFrame) {
+
+function animateGraphs(s){
+
+    if(animationFrame)cancelAnimationFrame(animationFrame);
+
+    const bars=[...$("marksBars").querySelectorAll(".bar")];
+
+    bars.forEach(bar=>{
+        bar.style.transition="none";
+        bar.style.height="0%";
+    });
+
+    const donut=$("attendanceDonut");
+    const text=$("attendanceText");
+
+    donut.style.background=
+        "conic-gradient(var(--gold) 0deg,#303030 0deg)";
+
+    text.textContent="0%";
+
+    requestAnimationFrame(()=>{
+
+        bars.forEach((bar,i)=>{
+
+            bar.style.transition=
+                `height 1.2s cubic-bezier(.2,.8,.2,1) ${i*180}ms`;
+
+            bar.style.height=s.marks[i]+"%";
+
+        });
+
+    });
+
+    const start=performance.now();
+    const duration=1500;
+
+    function step(now){
+
+        const p=Math.min((now-start)/duration,1);
+        const eased=1-Math.pow(1-p,3);
+
+        const angle=s.attendance*3.6*eased;
+
+        donut.style.background=
+            `conic-gradient(var(--gold) ${angle}deg,#303030 ${angle}deg)`;
+
+        text.textContent=(s.attendance*eased).toFixed(1)+"%";
+
+        if(p<1){
+            animationFrame=requestAnimationFrame(step);
+        }
+
+    }
+
+    animationFrame=requestAnimationFrame(step);
+
+}
+
+
+$("closeProfile").onclick=()=>{
+
+    $("profile").style.display="none";
+
+    if(animationFrame){
         cancelAnimationFrame(animationFrame);
-        animationFrame = null;
-    }
-};
-
-window.editStudent = key => {
-
-    const s = students.find(x =>
-        x.roll === decodeURIComponent(key)
-    );
-
-    if (!s) return;
-
-    editingRoll = s.roll;
-    pendingPhoto = s.photo || null;
-
-    $("roll").value = s.roll;
-    $("name").value = s.name;
-
-    ["m1", "m2", "m3"].forEach((id, i) => {
-        $(id).value = s.marks[i];
-    });
-
-    $("working").value = s.working;
-    $("present").value = s.present;
-
-    $("formTitle").textContent = "Edit student";
-    $("submitBtn").textContent = "Save changes";
-    $("cancelEdit").style.display = "block";
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-};
-
-window.deleteStudent = key => {
-
-    const roll = decodeURIComponent(key);
-
-    if (!confirm("Delete this student record?")) return;
-
-    students = students.filter(s => s.roll !== roll);
-
-    save();
-
-    if (editingRoll === roll) {
-        resetForm();
+        animationFrame=null;
     }
 
-    $("profile").style.display = "none";
-
-    if (animationFrame) {
-        cancelAnimationFrame(animationFrame);
-        animationFrame = null;
-    }
-
-    render();
 };
 
-render();
+
+/* IMPORT OLD LOCAL STUDENTS */
+
+$("importButton").onclick=async()=>{
+
+    const oldData=localStorage.getItem("students");
+
+    if(!oldData){
+
+        message(
+            "importMessage",
+            "No old student records were found in this browser.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    let oldStudents;
+
+    try{
+
+        oldStudents=JSON.parse(oldData);
+
+        if(!Array.isArray(oldStudents)){
+            throw Error("Invalid old student data.");
+        }
+
+    }catch(error){
+
+        message(
+            "importMessage",
+            "Could not read the old student records.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    if(!confirm(
+        `Import ${oldStudents.length} existing student records into your lecturer account?`
+    ))return;
+
+    $("importButton").disabled=true;
+
+    let imported=0;
+    let skipped=0;
+
+    try{
+
+        for(const old of oldStudents){
+
+            if(!old.roll||!old.name||!Array.isArray(old.marks)){
+                skipped++;
+                continue;
+            }
+
+            const ref=studentDocument(String(old.roll));
+            const existing=await getDoc(ref);
+
+            if(existing.exists()){
+                skipped++;
+                continue;
+            }
+
+            const student=normalizeStudent(old);
+
+            await setDoc(ref,student);
+
+            imported++;
+
+        }
+
+        await loadStudents();
+
+        message(
+            "importMessage",
+            `Import complete! Imported: ${imported}. Skipped: ${skipped}. Your original browser records have been preserved.`,
+            "success"
+        );
+
+    }catch(error){
+
+        message(
+            "importMessage",
+            "Import stopped: "+friendlyError(error),
+            "error"
+        );
+
+        await loadStudents();
+
+    }finally{
+
+        $("importButton").disabled=false;
+
+    }
+
+};
 
 </script>
 
