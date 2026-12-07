@@ -11,7 +11,6 @@
     --gold-light: #f1d58e;
     --bg: #080b10;
     --panel: #151820;
-    --panel2: #101218;
     --text: #e8e4da;
     --muted: #a7a093;
     --border: #34332e;
@@ -120,13 +119,8 @@ main {
     animation: rise .65s both;
 }
 
-.stat:nth-child(2) {
-    animation-delay: .1s;
-}
-
-.stat:nth-child(3) {
-    animation-delay: .2s;
-}
+.stat:nth-child(2) { animation-delay: .1s; }
+.stat:nth-child(3) { animation-delay: .2s; }
 
 .stat::after {
     content: "";
@@ -190,9 +184,7 @@ input {
     color: #eee9df;
 }
 
-input::placeholder {
-    color: #77766f;
-}
+input::placeholder { color: #77766f; }
 
 input:focus {
     outline: none;
@@ -200,9 +192,7 @@ input:focus {
     box-shadow: 0 0 0 3px #c5a45e22;
 }
 
-input[type="file"] {
-    padding: 9px;
-}
+input[type="file"] { padding: 9px; }
 
 .row {
     display: grid;
@@ -264,9 +254,7 @@ button:hover {
     min-width: 180px;
 }
 
-.tablewrap {
-    overflow-x: auto;
-}
+.tablewrap { overflow-x: auto; }
 
 table {
     width: 100%;
@@ -275,8 +263,7 @@ table {
     min-width: 650px;
 }
 
-th,
-td {
+th, td {
     text-align: left;
     padding: 12px 10px;
     font-size: 13px;
@@ -336,9 +323,7 @@ td:last-child {
     border: 1px solid var(--gold);
 }
 
-.profile-top h2 {
-    margin: 0 0 5px;
-}
+.profile-top h2 { margin: 0 0 5px; }
 
 .actions {
     display: flex;
@@ -389,11 +374,12 @@ td:last-child {
 
 .bar {
     width: min(48px, 75%);
-    min-height: 3px;
+    height: 0;
+    min-height: 0;
     border-radius: 8px 8px 0 0;
     background: linear-gradient(180deg, #f1d58e, #9b7838);
     box-shadow: 0 0 15px #d6b66b25;
-    animation: barRise .8s both;
+    transition: height 1.2s cubic-bezier(.2,.8,.2,1);
 }
 
 .barval,
@@ -402,9 +388,7 @@ td:last-child {
     color: #bdb5a4;
 }
 
-.barlabel {
-    margin-top: 8px;
-}
+.barlabel { margin-top: 8px; }
 
 .donut-wrap {
     display: flex;
@@ -423,6 +407,7 @@ td:last-child {
     place-items: center;
     background: conic-gradient(var(--gold) 0deg, #303030 0deg);
     position: relative;
+    transform: rotate(-90deg);
 }
 
 .donut::before {
@@ -437,6 +422,7 @@ td:last-child {
 .donut b {
     z-index: 1;
     font-size: 21px;
+    transform: rotate(90deg);
 }
 
 .legend {
@@ -461,49 +447,25 @@ footer {
 }
 
 @keyframes rise {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes barRise {
-    from {
-        transform: scaleY(.08);
-        transform-origin: bottom;
-    }
-    to {
-        transform: scaleY(1);
-        transform-origin: bottom;
-    }
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @media(max-width: 800px) {
-    .grid,
-    .charts {
-        grid-template-columns: 1fr;
-    }
-
-    header {
-        padding: 24px 5%;
-    }
-
-    main {
-        margin: 20px auto;
-    }
+    .grid, .charts { grid-template-columns: 1fr; }
+    header { padding: 24px 5%; }
+    main { margin: 20px auto; }
 }
 
 @media(max-width: 480px) {
-    .panel {
-        padding: 16px;
-    }
+    .panel { padding: 16px; }
+    .row { grid-template-columns: 1fr; }
+}
 
-    .row {
-        grid-template-columns: 1fr;
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
 }
 </style>
@@ -551,9 +513,7 @@ footer {
         <label for="photo">Student profile photo (optional)</label>
         <input id="photo" type="file" accept="image/*">
 
-        <p class="hint">
-            Choose a JPG or PNG image. A resized copy is saved in this browser.
-        </p>
+        <p class="hint">Choose a JPG or PNG image.</p>
 
         <label for="roll">Roll number</label>
         <input id="roll" required maxlength="20" placeholder="Enter roll number">
@@ -562,7 +522,6 @@ footer {
         <input id="name" required maxlength="60" placeholder="Enter full name">
 
         <div class="row">
-
             <div>
                 <label for="m1">Subject 1 marks / 100</label>
                 <input id="m1" type="number" min="0" max="100" required>
@@ -572,14 +531,12 @@ footer {
                 <label for="m2">Subject 2 marks / 100</label>
                 <input id="m2" type="number" min="0" max="100" required>
             </div>
-
         </div>
 
         <label for="m3">Subject 3 marks / 100</label>
         <input id="m3" type="number" min="0" max="100" required>
 
         <div class="row">
-
             <div>
                 <label for="working">Total working days</label>
                 <input id="working" type="number" min="1" required>
@@ -589,12 +546,9 @@ footer {
                 <label for="present">Days attended</label>
                 <input id="present" type="number" min="0" required>
             </div>
-
         </div>
 
-        <button class="full" type="submit" id="submitBtn">
-            Add student
-        </button>
+        <button class="full" type="submit" id="submitBtn">Add student</button>
 
         <button class="secondary full" type="button" id="cancelEdit" style="display:none">
             Cancel edit
@@ -614,9 +568,7 @@ footer {
     </div>
 
     <div class="tablewrap">
-
         <table>
-
             <thead>
                 <tr>
                     <th>Student</th>
@@ -627,11 +579,8 @@ footer {
                     <th>Action</th>
                 </tr>
             </thead>
-
             <tbody id="studentList"></tbody>
-
         </table>
-
     </div>
 
     <div id="empty" class="empty">
@@ -663,9 +612,7 @@ footer {
     <div class="charts">
 
         <div class="chartbox">
-
-            <h3>Subject marks</h3>
-
+            <h3>Subject marks — Animated Performance</h3>
             <div class="bars" id="marksBars"></div>
 
             <div style="display:flex;justify-content:space-around">
@@ -673,12 +620,10 @@ footer {
                 <span class="barlabel">Subject 2</span>
                 <span class="barlabel">Subject 3</span>
             </div>
-
         </div>
 
         <div class="chartbox">
-
-            <h3>Attendance</h3>
+            <h3>Attendance — Live Animation</h3>
 
             <div class="donut-wrap">
 
@@ -689,7 +634,6 @@ footer {
                 <div class="legend" id="attendanceLegend"></div>
 
             </div>
-
         </div>
 
     </div>
@@ -710,6 +654,7 @@ let students = JSON.parse(localStorage.getItem(KEY) || "[]");
 
 let editingRoll = null;
 let pendingPhoto = null;
+let animationFrame = null;
 
 const $ = id => document.getElementById(id);
 
@@ -718,7 +663,7 @@ function save() {
         localStorage.setItem(KEY, JSON.stringify(students));
         return true;
     } catch(e) {
-        alert("Browser storage is full. Try using a smaller profile photo.");
+        alert("Browser storage is full. Try a smaller profile photo.");
         return false;
     }
 }
@@ -742,7 +687,6 @@ function photoFor(s) {
 }
 
 function readPhoto(file) {
-
     return new Promise((resolve, reject) => {
 
         if (!file) {
@@ -758,11 +702,9 @@ function readPhoto(file) {
         const reader = new FileReader();
 
         reader.onload = () => {
-
             const img = new Image();
 
             img.onload = () => {
-
                 const canvas = document.createElement("canvas");
 
                 const scale = Math.min(
@@ -774,23 +716,17 @@ function readPhoto(file) {
                 canvas.height = Math.round(img.height * scale);
 
                 canvas.getContext("2d").drawImage(
-                    img,
-                    0,
-                    0,
-                    canvas.width,
-                    canvas.height
+                    img, 0, 0, canvas.width, canvas.height
                 );
 
                 resolve(canvas.toDataURL("image/jpeg", .72));
             };
 
             img.onerror = () => reject(Error("Could not read this image."));
-
             img.src = reader.result;
         };
 
         reader.onerror = () => reject(Error("Could not read this file."));
-
         reader.readAsDataURL(file);
     });
 }
@@ -812,8 +748,7 @@ $("studentForm").addEventListener("submit", async e => {
     const present = Number($("present").value);
 
     if (
-        !roll ||
-        !name ||
+        !roll || !name ||
         marks.some(v => !Number.isInteger(v) || v < 0 || v > 100)
     ) {
         alert("Enter a name, roll number and valid marks from 0 to 100.");
@@ -821,22 +756,18 @@ $("studentForm").addEventListener("submit", async e => {
     }
 
     if (
-        !Number.isInteger(working) ||
-        working < 1 ||
-        !Number.isInteger(present) ||
-        present < 0 ||
+        !Number.isInteger(working) || working < 1 ||
+        !Number.isInteger(present) || present < 0 ||
         present > working
     ) {
-        alert("Attendance must be valid. Attended days cannot exceed working days.");
+        alert("Attendance must be valid.");
         return;
     }
 
-    if (
-        students.some(s =>
-            s.roll.toLowerCase() === roll.toLowerCase() &&
-            s.roll !== editingRoll
-        )
-    ) {
+    if (students.some(s =>
+        s.roll.toLowerCase() === roll.toLowerCase() &&
+        s.roll !== editingRoll
+    )) {
         alert("That roll number already exists.");
         return;
     }
@@ -889,16 +820,13 @@ $("studentForm").addEventListener("submit", async e => {
         "Student updated successfully!" :
         "Student added successfully!"
     );
-
 });
 
 function resetForm() {
-
     editingRoll = null;
     pendingPhoto = null;
 
     $("studentForm").reset();
-
     $("formTitle").textContent = "Add a student";
     $("submitBtn").textContent = "Add student";
     $("cancelEdit").style.display = "none";
@@ -925,7 +853,6 @@ function render() {
     $("studentList").innerHTML = filtered.map(s => `
 
         <tr>
-
             <td>
                 <img class="avatar" src="${photoFor(s)}" alt="">
                 <strong>${escapeHTML(s.name)}</strong>
@@ -934,34 +861,22 @@ function render() {
             </td>
 
             <td>${s.total}/300</td>
-
             <td>${s.percentage.toFixed(2)}%</td>
-
             <td>${s.grade}</td>
-
             <td>${s.attendance.toFixed(1)}%</td>
 
             <td>
                 <div class="actions">
+                    <button class="secondary"
+                    onclick="openProfile('${encodeURIComponent(s.roll)}')">View</button>
 
                     <button class="secondary"
-                    onclick="openProfile('${encodeURIComponent(s.roll)}')">
-                    View
-                    </button>
-
-                    <button class="secondary"
-                    onclick="editStudent('${encodeURIComponent(s.roll)}')">
-                    Edit
-                    </button>
+                    onclick="editStudent('${encodeURIComponent(s.roll)}')">Edit</button>
 
                     <button class="danger"
-                    onclick="deleteStudent('${encodeURIComponent(s.roll)}')">
-                    Delete
-                    </button>
-
+                    onclick="deleteStudent('${encodeURIComponent(s.roll)}')">Delete</button>
                 </div>
             </td>
-
         </tr>
 
     `).join("");
@@ -979,12 +894,10 @@ function render() {
         : 0;
 
     $("average").textContent = avg.toFixed(1) + "%";
-
     $("attendanceAverage").textContent = att.toFixed(1) + "%";
 }
 
 function escapeHTML(v) {
-
     return String(v).replace(/[&<>"']/g, c => ({
         "&": "&amp;",
         "<": "&lt;",
@@ -992,6 +905,104 @@ function escapeHTML(v) {
         '"': "&quot;",
         "'": "&#39;"
     }[c]));
+}
+
+/* GRAPH ANIMATION ENGINE */
+
+function animateNumber(element, target, suffix = "%") {
+
+    const duration = 1200;
+    const start = performance.now();
+
+    function step(now) {
+
+        const progress = Math.min((now - start) / duration, 1);
+
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        const value = target * eased;
+
+        element.textContent = value.toFixed(1) + suffix;
+
+        if (progress < 1) {
+            requestAnimationFrame(step);
+        }
+    }
+
+    requestAnimationFrame(step);
+}
+
+function animateGraphs(s) {
+
+    if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+    }
+
+    const reducedMotion =
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const bars = [...$("marksBars").querySelectorAll(".bar")];
+
+    bars.forEach((bar, i) => {
+        bar.style.transition = "none";
+        bar.style.height = "0%";
+    });
+
+    const donut = $("attendanceDonut");
+    const text = $("attendanceText");
+
+    donut.style.background =
+        "conic-gradient(var(--gold) 0deg, #303030 0deg)";
+
+    text.textContent = "0%";
+
+    if (reducedMotion) {
+        bars.forEach((bar, i) => {
+            bar.style.height = s.marks[i] + "%";
+        });
+
+        donut.style.background =
+            `conic-gradient(var(--gold) ${s.attendance * 3.6}deg, #303030 0deg)`;
+
+        text.textContent = s.attendance.toFixed(1) + "%";
+        return;
+    }
+
+    requestAnimationFrame(() => {
+
+        bars.forEach((bar, i) => {
+
+            bar.style.transition =
+                `height 1.2s cubic-bezier(.2,.8,.2,1) ${i * 180}ms`;
+
+            bar.style.height = s.marks[i] + "%";
+        });
+
+    });
+
+    const duration = 1500;
+    const start = performance.now();
+
+    function animate(now) {
+
+        const progress = Math.min((now - start) / duration, 1);
+
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        const angle = s.attendance * 3.6 * eased;
+
+        donut.style.background =
+            `conic-gradient(var(--gold) ${angle}deg, #303030 ${angle}deg)`;
+
+        text.textContent =
+            (s.attendance * eased).toFixed(1) + "%";
+
+        if (progress < 1) {
+            animationFrame = requestAnimationFrame(animate);
+        }
+    }
+
+    animationFrame = requestAnimationFrame(animate);
 }
 
 window.openProfile = key => {
@@ -1005,37 +1016,28 @@ window.openProfile = key => {
     $("profile").style.display = "block";
 
     $("profilePhoto").src = photoFor(s);
-
     $("profileName").textContent = s.name;
-
     $("profileRoll").textContent = "Roll number: " + s.roll;
 
     $("profileSummary").textContent =
         `Total ${s.total}/300 · ${s.percentage.toFixed(2)}% · Grade ${s.grade}`;
 
-    $("marksBars").innerHTML = s.marks.map(m => `
+    $("marksBars").innerHTML = s.marks.map((m, i) => `
 
         <div class="barcol">
-
-            <span class="barval">${m}</span>
-
-            <div class="bar" style="height:${Math.max(2,m)}%"></div>
-
+            <span class="barval">${m}/100</span>
+            <div class="bar" data-mark="${m}"></div>
         </div>
 
     `).join("");
-
-    $("attendanceDonut").style.background =
-        `conic-gradient(var(--gold) ${s.attendance * 3.6}deg, #303030 0deg)`;
-
-    $("attendanceText").textContent =
-        s.attendance.toFixed(1) + "%";
 
     $("attendanceLegend").innerHTML = `
         Present: <b>${s.present}</b> days<br>
         Absent: <b>${s.working-s.present}</b> days<br>
         Working: <b>${s.working}</b> days
     `;
+
+    animateGraphs(s);
 
     $("profile").scrollIntoView({
         behavior: "smooth",
@@ -1045,6 +1047,11 @@ window.openProfile = key => {
 
 $("closeProfile").onclick = () => {
     $("profile").style.display = "none";
+
+    if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+    }
 };
 
 window.editStudent = key => {
@@ -1093,6 +1100,11 @@ window.deleteStudent = key => {
     }
 
     $("profile").style.display = "none";
+
+    if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+    }
 
     render();
 };
